@@ -84,7 +84,7 @@ COMPATIBILITY_DB: List[Dict[str, Any]] = [
 
 #: Displays that look similar but speak a different protocol. LOY Pixel does not support them.
 NOT_COMPATIBLE = [
-    {"name": "iDotMatrix (IDM-*)", "reason": "Different GATT service and framing"},
+    {"name": "iDotMatrix / \"iDot\" boards (IDM-*)", "reason": "Different GATT service and framing"},
     {"name": "iPixel Color / BK Light", "reason": "Different UUIDs and framing"},
     {"name": "Ulanzi / AWTRIX clocks", "reason": "Wi-Fi ESP32 firmware, no BLE YS protocol"},
 ]

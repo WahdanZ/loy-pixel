@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.1.0-beta.1 (2026-12-05)
+
+**New**
+- **Android app (beta):** a native app that controls the display directly over Bluetooth, no computer
+  needed. Download `LOY-Pixel-Android.apk` from the release. Tested with its simulator and unit tests only.
+- **macOS DMG** downloads, and an Intel Mac build when the CI runner is available.
+- **Home → Quick start:** one tap sends a clock or a popular animation right after you connect.
+- Product website: https://wahdanz.github.io/loy-pixel/
+
+**Fixed**
+- Your own GIFs (`/user_gifs/…`) were readable by any device on your Wi-Fi when remote access was on.
+  They now need the remote-access password like everything else.
+- After an update, a browser could keep running the old interface from its cache. App files now always
+  revalidate.
+- The app now says when it cannot reach its own server and retries with backoff instead of failing silently.
+- Library names no longer run into their emoji.
+
+**Changed**
+- Remote access shows a clear warning that it is unencrypted HTTP for trusted home networks only.
+- macOS CI builds moved from the retired `macos-14` runner to `macos-latest`.
+
+
 ## 1.0.0-beta.1 (2026-12-05)
 
 First release of LOY Pixel as its own app, extracted from LOY Studio.

@@ -2,11 +2,18 @@
 
 <h1 align="center">LOY Pixel</h1>
 <p align="center"><b>Your pixels. Your rules.</b><br>
-Free, open-source, offline app for 64×64 LOY Bluetooth LED pixel displays.<br>
+Free, open-source, offline controller for 64×64 Bluetooth LED pixel displays (LOY PLAY / LOY SPACE, YS / EXYC-A).<br>
 Send GIFs, draw pixel art, show clocks that keep ticking, and schedule your display: no account, no cloud, no tracking.</p>
 
 <p align="center">
-<a href="https://github.com/WahdanZ/loy-pixel/releases">Download</a> ·
+<a href="https://github.com/WahdanZ/loy-pixel/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/WahdanZ/loy-pixel?include_prereleases&label=download"></a>
+<a href="https://github.com/WahdanZ/loy-pixel/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/WahdanZ/loy-pixel/actions/workflows/ci.yml/badge.svg"></a>
+<a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
+</p>
+
+<p align="center">
+<a href="https://wahdanz.github.io/loy-pixel/">Website</a> ·
+<a href="https://github.com/WahdanZ/loy-pixel/releases/latest">Download</a> ·
 <a href="#features">Features</a> ·
 <a href="#compatibility">Compatibility</a> ·
 <a href="#install">Install</a> ·
@@ -15,6 +22,18 @@ Send GIFs, draw pixel art, show clocks that keep ticking, and schedule your disp
 </p>
 
 ![LOY Pixel home screen showing a neon ring clock on the display preview](docs/screenshots/home.jpg)
+
+## Download
+
+| Platform | File (on the [latest release](https://github.com/WahdanZ/loy-pixel/releases/latest)) | Notes |
+|---|---|---|
+| macOS, Apple Silicon | `LOY-Pixel-macOS.dmg` (or `.zip`) | Ad-hoc signed, not notarized: right-click → Open the first time |
+| macOS, Intel | `LOY-Pixel-macOS-Intel.dmg` (or `.zip`) | Only if listed on the release; otherwise run from source |
+| Windows x64 | `LOY-Pixel-Windows.exe` | Portable, no installer. Not code-signed: SmartScreen → More info → Run anyway |
+| Android 8+ (beta) | `LOY-Pixel-Android.apk` | Talks to the display directly over Bluetooth. No computer needed |
+| Linux / any OS | from source | Python 3.10+, see [Install](#install) |
+
+Install → connect your display (or try the simulator) → tap something on *Home* → it's on your display.
 
 ## Why LOY Pixel
 
@@ -65,6 +84,8 @@ machine unless you ask for it.
 | Library | Clocks |
 |---|---|
 | ![GIF library](docs/screenshots/library.jpg) | ![Clock faces](docs/screenshots/clocks.jpg) |
+| **Studio** | **Phone** |
+| ![Pixel editor](docs/screenshots/studio.jpg) | ![Phone layout](docs/screenshots/mobile.jpg) |
 
 ## Compatibility
 
@@ -73,13 +94,14 @@ machine unless you ask for it.
 | LOY 64×64 desk display (EXYC-A, names `YS…`) | V2.8.7 | ✅ verified by the maintainer (core features) |
 | LOY SPACE / LOY PLAY panels (EXYC-A) | V2.8.8 | 🟡 reported by another project, untested here |
 | LOY SPACE backpacks (Nyan Gear, LOY bags, rebrands) | various | 🟡 reported; some use an older upload format that is not supported |
-| iDotMatrix, iPixel / BK Light, Ulanzi / AWTRIX | | ❌ different protocol |
+| iDotMatrix (also sold as "iDot", names `IDM-…`), iPixel / BK Light, Ulanzi / AWTRIX | | ❌ different protocol |
 
 Per-feature details, evidence levels and the manual hardware test list are in
 [docs/hardware/compatibility.md](docs/hardware/compatibility.md).
 
-> **Release status:** 1.0.0-beta.1 reuses the transfer code verified on EXYC-A V2.8.7, but these LOY
-> Pixel builds have only been tested with the simulator so far. Reports from real displays are welcome.
+> **Release status:** 1.x is a beta. It reuses the transfer code verified on EXYC-A V2.8.7, but the LOY
+> Pixel builds (desktop and Android) have only been tested with the simulator so far. Reports from real
+> displays are welcome: [open a compatibility report](https://github.com/WahdanZ/loy-pixel/issues/new?template=compatibility.md).
 
 ## Install
 
@@ -108,9 +130,18 @@ Or run the server only and open http://127.0.0.1:18430 in any browser:
 .venv/bin/python -m loy_pixel serve
 ```
 
-### Phone
+### Android (beta)
+1. Download `LOY-Pixel-Android.apk` on your phone from [Releases](https://github.com/WahdanZ/loy-pixel/releases).
+2. Open it and allow installing from your browser or file manager when Android asks.
+3. Open LOY Pixel, allow *Nearby devices* (Bluetooth), and connect your display.
+4. Close the official LOY app first: the display accepts one connection at a time.
+
+Details: [android/README.md](android/README.md).
+
+### iPhone or any phone through your computer
 Turn on *Settings → Use from your phone*, set a password, restart LOY Pixel, then scan the QR code on
-your phone. Your computer does the Bluetooth part, so this works on iPhone and Android.
+your phone. Your computer does the Bluetooth part. This uses plain, unencrypted HTTP: only turn it on
+on a home network you trust, and never expose LOY Pixel to the internet.
 
 ## Command line
 
@@ -148,7 +179,8 @@ than `scan` and `serve` talk to the running app.
 - [Hardware safety rules](docs/hardware/safety.md) · [Slot map](docs/hardware/slots.md) · [Flash wear](docs/hardware/flash-wear.md)
 - [Local API](docs/api.md) · [Protocol research](docs/research/README.md) · [Related projects](docs/research/related-projects.md)
 - Layout: `loy_pixel/protocol/` (BLE protocol, transport, simulator), `loy_pixel/server.py` (API),
-  `loy_pixel/static/` (UI, no build step), `mobile/protocol/` (JS port with golden fixtures), `tests/`.
+  `loy_pixel/static/` (UI, no build step), `mobile/protocol/` (JS port with golden fixtures),
+  `android/` (native Android app, Kotlin + Compose), `site/` (website), `tests/`.
 
 ```bash
 .venv/bin/pip install -r requirements-dev.txt && .venv/bin/pytest -q
@@ -157,13 +189,13 @@ than `scan` and `serve` talk to the running app.
 cd mobile && node --test test/
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and the [security backlog](docs/security-backlog.md).
 
 ## Ready for a smarter desk?
 
-LOY Pixel gives you complete control over your LED display.
-[LOY Studio](https://github.com/WahdanZ/loy-studio) takes the experience further by connecting your
-computer, phones, displays, automations, and workspace into one intelligent, local-first desk ecosystem.
+LOY Pixel gives you control over your LED display.
+[LOY Studio](https://github.com/WahdanZ/loy-studio) connects your computer, phones, displays,
+automations, and workspace into one intelligent, local-first desk ecosystem. LOY Pixel does not need it.
 
 ## License and disclaimer
 

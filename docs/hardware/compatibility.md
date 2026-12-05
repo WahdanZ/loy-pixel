@@ -17,11 +17,12 @@ frames starting `AA 55 FF FF`). The live list is in the app under *Developer →
 | LOY SPACE / LOY PLAY panel (EXYC-A) | V2.8.8 | reported | GIF upload, program-key and play-queue queries (popledder). |
 | LOY SPACE LED backpacks (Nyan Gear, LOY bags, other rebrands) | various | reported | Same framing (loy-space-protocol, nyan-led-skills, loy-backpack). Some backpack firmware uses a legacy 196-byte chunk layout that LOY Pixel does **not** implement. |
 
-**Not compatible** (look similar, different protocol): iDotMatrix (`IDM-*`), iPixel Color / BK Light,
+**Not compatible** (look similar, different protocol): iDotMatrix (`IDM-*`; boards sold as "iDot" pair with
+the iDotMatrix app and belong here; we found no LOY-branded "iDot 1/2/3" product to test), iPixel Color / BK Light,
 Ulanzi / AWTRIX clocks (Wi-Fi ESP32 firmware).
 
-**About this release.** LOY Pixel 1.0.0-beta.1 reuses the transfer and slot code that was verified on
-EXYC-A V2.8.7 in LOY Studio. The LOY Pixel builds themselves were tested against the simulator only.
+**About this release.** LOY Pixel 1.x (beta) reuses the transfer and slot code that was verified on
+EXYC-A V2.8.7 in LOY Studio. The LOY Pixel builds themselves (desktop and Android) were tested against the simulator only.
 If you try it on real hardware, please report what you see (include *Developer → Diagnostics → Copy for a bug report*).
 
 ## Tests that need a real display

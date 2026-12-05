@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LOY Pixel: free, offline controller for 64×64 Bluetooth LED pixel displays</title>
+  <meta name="description" content="LOY Pixel is a free, open-source, offline controller for 64×64 Bluetooth LE LED matrix displays (EXYC-A, YSTP01 protocol). An independent LOY PLAY / LOY SPACE alternative: send pixel art GIFs, draw, show hardware clocks and schedule your display. No account, no cloud.">
+  <meta name="theme-color" content="#0a0c10">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://wahdanz.github.io/loy-pixel/">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LOY Pixel">
+  <meta property="og:title" content="LOY Pixel: Your pixels. Your rules.">
+  <meta property="og:description" content="Free, open-source, offline controller for 64×64 Bluetooth LED pixel displays. No account, no cloud, no tracking.">
+  <meta property="og:url" content="https://wahdanz.github.io/loy-pixel/">
+  <meta property="og:image" content="https://wahdanz.github.io/loy-pixel/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LOY Pixel logo next to a 64×64 LED panel showing a synthwave sunset">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LOY Pixel: Your pixels. Your rules.">
+  <meta name="twitter:description" content="Free, open-source, offline controller for 64×64 Bluetooth LED pixel displays.">
+  <meta name="twitter:image" content="https://wahdanz.github.io/loy-pixel/assets/og.png">
+  <meta name="twitter:image:alt" content="LOY Pixel logo next to a 64×64 LED panel showing a synthwave sunset">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LOY Pixel",
+    "description": "Free, open-source, offline controller for 64x64 Bluetooth LE LED pixel displays. Send GIFs, draw pixel art, show hardware clocks and schedule your display without an account or cloud.",
+    "url": "https://wahdanz.github.io/loy-pixel/",
+    "downloadUrl": "https://github.com/WahdanZ/loy-pixel/releases/latest",
+    "image": "https://wahdanz.github.io/loy-pixel/assets/og.png",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": ["macOS", "Windows", "Linux", "Android"],
+    "license": "https://opensource.org/licenses/MIT",
+    "isAccessibleForFree": true,
+    "codeRepository": "https://github.com/WahdanZ/loy-pixel",
+    "author": { "@type": "Person", "name": "WahdanZ", "url": "https://github.com/WahdanZ" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="LOY Pixel, back to top">
+        <img src="assets/icon-192.png" alt="" width="32" height="32">
+        <span>LOY Pixel</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#download">Download</a></li>
+          <li><a href="#hardware">Hardware</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#help">Help</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/WahdanZ/loy-pixel">GitHub</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Free · Open source · Offline</p>
+          <h1 id="hero-title">LOY Pixel</h1>
+          <p class="tagline"><span class="grad">Your pixels. Your rules.</span></p>
+          <p class="lead">The free, open-source controller for 64×64 Bluetooth LED pixel displays.
+            Send GIFs, draw pixel art, show clocks that keep ticking and schedule your display.
+            No account, no cloud, no tracking.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="https://github.com/WahdanZ/loy-pixel/releases/latest">Download</a>
+            <a class="btn btn-ghost" href="https://github.com/WahdanZ/loy-pixel">View on GitHub</a>
+          </div>
+          <p class="platforms">macOS · Windows · Linux · Android (beta) · MIT license</p>
+        </div>
+
+        <figure class="panel-demo" aria-labelledby="panel-caption">
+          <div class="bezel">
+            <div class="screen">
+              <picture>
+                <source id="panel-still" media="(prefers-reduced-motion: reduce)" srcset="assets/gifs/42_synthwave_highway.png">
+                <img id="panel-img" src="assets/gifs/42_synthwave_highway.gif" width="64" height="64"
+                     alt="Pixel art on a 64×64 LED panel: Synthwave Highway, a neon grid road into the sunset">
+              </picture>
+            </div>
+          </div>
+          <figcaption id="panel-caption">
+            <span class="now">Now showing: <strong id="panel-name">Synthwave Highway</strong></span>
+            <span class="muted">One of 57 built-in GIFs</span>
+          </figcaption>
+          <div class="panel-controls">
+            <ul class="thumbs" id="panel-thumbs" aria-label="Choose a built-in GIF to preview">
+              <li><button type="button" aria-pressed="true" data-gif="42_synthwave_highway" data-name="Synthwave Highway" data-alt="a neon grid road into the sunset"><img src="assets/gifs/42_synthwave_highway.png" alt="" width="64" height="64"><span class="sr-only">Synthwave Highway</span></button></li>
+              <li><button type="button" aria-pressed="false" data-gif="46_northern_lights" data-name="Northern Lights" data-alt="an aurora shimmering over pine trees"><img src="assets/gifs/46_northern_lights.png" alt="" width="64" height="64"><span class="sr-only">Northern Lights</span></button></li>
+              <li><button type="button" aria-pressed="false" data-gif="43_midnight_campfire" data-name="Midnight Campfire" data-alt="a campfire under the night sky"><img src="assets/gifs/43_midnight_campfire.png" alt="" width="64" height="64"><span class="sr-only">Midnight Campfire</span></button></li>
+              <li><button type="button" aria-pressed="false" data-gif="57_koi_pond" data-name="Koi Pond" data-alt="koi fish gliding past lily pads"><img src="assets/gifs/57_koi_pond.png" alt="" width="64" height="64"><span class="sr-only">Koi Pond</span></button></li>
+              <li><button type="button" aria-pressed="false" data-gif="52_alien_wave" data-name="Alien Wave" data-alt="retro pixel aliens and a laser cannon"><img src="assets/gifs/52_alien_wave.png" alt="" width="64" height="64"><span class="sr-only">Alien Wave</span></button></li>
+              <li><button type="button" aria-pressed="false" data-gif="31_sleeping_cat" data-name="Sleeping Cat" data-alt="a cat napping"><img src="assets/gifs/31_sleeping_cat.png" alt="" width="64" height="64"><span class="sr-only">Sleeping Cat</span></button></li>
+              <li><button type="button" aria-pressed="false" data-gif="44_deep_sea_jellyfish" data-name="Deep Sea Jellyfish" data-alt="glowing jellyfish pulsing in the deep"><img src="assets/gifs/44_deep_sea_jellyfish.png" alt="" width="64" height="64"><span class="sr-only">Deep Sea Jellyfish</span></button></li>
+              <li><button type="button" aria-pressed="false" data-gif="55_midnight_city" data-name="Midnight City" data-alt="a cozy midnight cafe in a rainy skyline"><img src="assets/gifs/55_midnight_city.png" alt="" width="64" height="64"><span class="sr-only">Midnight City</span></button></li>
+            </ul>
+            <button type="button" class="btn btn-ghost btn-sm" id="panel-pause" hidden aria-pressed="false">Pause</button>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================== WHY ============================== -->
+    <section class="section" id="why" aria-labelledby="why-title">
+      <div class="wrap">
+        <h2 id="why-title">Your display, without strings</h2>
+        <p class="section-lead">LOY Pixel talks to the display directly over Bluetooth from your own computer or phone.
+          It is an independent alternative to the official LOY PLAY / LOY SPACE apps.</p>
+        <ul class="cards cards-4">
+          <li class="card">
+            <h3>No account</h3>
+            <p>Install it and connect. Nothing to sign up for, and no feature is locked.</p>
+          </li>
+          <li class="card">
+            <h3>No cloud, no telemetry</h3>
+            <p>No analytics, no ads, no tracking. Your GIFs, drawings and settings stay in your user folder.</p>
+          </li>
+          <li class="card">
+            <h3>Offline by default</h3>
+            <p>Internet only when you ask: the weather clock (city name to open-meteo.com), the update check
+              (api.github.com, off by default) and GIF web search (Wikimedia Commons) when you use it.</p>
+          </li>
+          <li class="card">
+            <h3>Free and open source</h3>
+            <p>MIT license. Read the code, change it, build it yourself.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================== FEATURES ============================== -->
+    <section class="section section-alt" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <h2 id="features-title">Everything your panel can do, in one app</h2>
+        <div class="feature-grid">
+          <article class="feature">
+            <h3><span class="dot" aria-hidden="true"></span>Library</h3>
+            <p>57 built-in pixel GIFs in categories (work, chill, fun, seasonal), favorites and one-tap send.
+              Import your own GIF, photo or video.</p>
+          </article>
+          <article class="feature">
+            <h3><span class="dot" aria-hidden="true"></span>Studio</h3>
+            <ul>
+              <li>64×64 pixel editor and frame-by-frame animation</li>
+              <li>Text with scrolling, quick alerts</li>
+              <li>Photo and video clip to GIF</li>
+              <li>Procedural effects and QR codes</li>
+              <li>Games and timers built into the display (from the vendor command set, not yet tested on hardware)</li>
+            </ul>
+          </article>
+          <article class="feature">
+            <h3><span class="dot" aria-hidden="true"></span>Clocks</h3>
+            <p>16 clock shapes that run on the display's own real-time clock, so they keep ticking when
+              your computer is off. Pick colours and an animated background. Optional weather clock
+              (opt-in, open-meteo).</p>
+          </article>
+          <article class="feature">
+            <h3><span class="dot" aria-hidden="true"></span>Schedule</h3>
+            <p>Weekly rules for GIFs, clocks or display off, with brightness, plus a playlist that
+              rotates content when no rule is active. Runs while LOY Pixel is open.</p>
+          </article>
+          <article class="feature">
+            <h3><span class="dot" aria-hidden="true"></span>Developer</h3>
+            <p>Diagnostics, packet log, program slots, benchmark and a compatibility database.
+              A local REST API and the <code>loy-pixel</code> command line let you script your display.</p>
+          </article>
+          <article class="feature">
+            <h3><span class="dot" aria-hidden="true"></span>Made for the hardware</h3>
+            <p>Zero-flicker, double-buffered uploads: the next GIF goes into a hidden slot, then the
+              display switches. Try everything first in the built-in simulator, no display needed.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SCREENSHOTS ============================== -->
+    <section class="section" id="screens" aria-labelledby="screens-title">
+      <div class="wrap">
+        <h2 id="screens-title">A look inside</h2>
+        <div class="shots">
+          <figure class="shot shot-wide">
+            <a href="assets/screens/home.jpg"><img src="assets/screens/home.jpg" width="800" height="500" loading="lazy"
+              alt="LOY Pixel Home screen: a preview of the display showing a synthwave sun clock, and a Quick start row of animations and clocks"></a>
+            <figcaption>Home: one tap from connect to pixels with Quick start</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="assets/screens/library.jpg"><img src="assets/screens/library.jpg" width="800" height="500" loading="lazy"
+              alt="LOY Pixel Library: a grid of built-in pixel GIFs with category filters"></a>
+            <figcaption>Library</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="assets/screens/clocks.jpg"><img src="assets/screens/clocks.jpg" width="800" height="500" loading="lazy"
+              alt="LOY Pixel Clocks: a gallery of clock faces with colour pickers"></a>
+            <figcaption>Clocks</figcaption>
+          </figure>
+          <figure class="shot shot-studio">
+            <a href="assets/screens/studio.jpg"><img src="assets/screens/studio.jpg" width="800" height="500" loading="lazy"
+              alt="LOY Pixel Studio: the 64×64 pixel editor with a synthwave drawing, palette and tabs for text, photo and video, effects, QR code, games and timers"></a>
+            <figcaption>Studio</figcaption>
+          </figure>
+          <figure class="shot shot-phone">
+            <a href="assets/screens/mobile.jpg"><img src="assets/screens/mobile.jpg" width="450" height="974" loading="lazy"
+              alt="LOY Pixel on a phone: the Home screen with the display preview and a bottom tab bar"></a>
+            <figcaption>On your phone</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== DOWNLOAD ============================== -->
+    <section class="section section-alt" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <h2 id="download-title">Download</h2>
+        <p class="section-lead">All files are on the
+          <a href="https://github.com/WahdanZ/loy-pixel/releases/latest">latest GitHub release</a>.
+          Free, no sign-up. After you connect, the Home screen's <em>Quick start</em> row sends a popular
+          animation or clock in one tap.</p>
+        <div class="dl-grid">
+          <article class="dl">
+            <h3>macOS</h3>
+            <p class="file"><code>LOY-Pixel-macOS.dmg</code> or <code>.zip</code> <span class="muted">Apple Silicon</span></p>
+            <ol>
+              <li>Open the <code>.dmg</code> (or unzip the <code>.zip</code>) and move
+                <strong>LOY Pixel.app</strong> to Applications.</li>
+              <li>The app is ad-hoc signed but not notarized by Apple. The first time, right-click it and choose
+                <strong>Open</strong>. If macOS still blocks it, go to <strong>System Settings → Privacy &amp; Security</strong>
+                and choose <strong>Open Anyway</strong>.</li>
+              <li>Allow Bluetooth when asked.</li>
+            </ol>
+            <p class="fine">Intel Macs: build from source, or use the Intel download
+              (<code>LOY-Pixel-macOS-Intel</code>) if it is listed on the release page.</p>
+          </article>
+          <article class="dl">
+            <h3>Windows</h3>
+            <p class="file"><code>LOY-Pixel-Windows.exe</code> <span class="muted">x64, portable</span></p>
+            <ol>
+              <li>Download and run it. Nothing to install.</li>
+              <li>The file is not code-signed, so SmartScreen may warn you: choose
+                <strong>More info → Run anyway</strong>.</li>
+            </ol>
+          </article>
+          <article class="dl">
+            <h3>Linux and any OS</h3>
+            <p class="file"><span class="muted">From source, Python 3.10+</span></p>
+            <pre><code>git clone https://github.com/WahdanZ/loy-pixel.git
+cd loy-pixel
+pip install .
+loy-pixel serve</code></pre>
+            <p>Then open <code>http://127.0.0.1:18430</code> in any browser. A virtual environment is recommended.</p>
+          </article>
+          <article class="dl">
+            <h3>Android <span class="badge badge-beta">beta</span></h3>
+            <p class="file"><code>LOY-Pixel-Android.apk</code> <span class="muted">sideloaded</span></p>
+            <p>A native app that talks to the display over Bluetooth by itself. No computer needed.
+              <a href="#android">Install steps</a>.</p>
+          </article>
+        </div>
+        <div class="note">
+          <h3>Use it from your phone or another computer</h3>
+          <p>The desktop app also serves its interface to other devices on your Wi-Fi. Turn on
+            <em>Settings → Use from your phone</em>, set a password and scan the QR code. Your computer does
+            the Bluetooth part, so this works on iPhone and Android browsers. The connection is plain,
+            unencrypted HTTP: use it only on a home network you trust.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== ANDROID ============================== -->
+    <section class="section" id="android" aria-labelledby="android-title">
+      <div class="wrap two-col">
+        <div>
+          <h2 id="android-title">Android <span class="badge badge-beta">beta</span></h2>
+          <p class="section-lead">The Android app connects to the display over Bluetooth directly from your phone,
+            so you can control it without a computer running.</p>
+          <p>It is new and still in beta. It is not on Google Play: you install the APK from GitHub yourself.
+            Please report what works and what does not.</p>
+        </div>
+        <div class="card">
+          <h3>Install the APK</h3>
+          <ol>
+            <li>On your phone, open the <a href="https://github.com/WahdanZ/loy-pixel/releases/latest">latest release</a>
+              and download <code>LOY-Pixel-Android.apk</code>.</li>
+            <li>Open the file. Android asks to allow installs from your browser or file manager: allow it for this install.</li>
+            <li>Open LOY Pixel and allow Bluetooth (nearby devices) when asked.</li>
+            <li>Close the official LOY app first: the display accepts one connection at a time.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== HARDWARE ============================== -->
+    <section class="section section-alt" id="hardware" aria-labelledby="hardware-title">
+      <div class="wrap">
+        <h2 id="hardware-title">Supported hardware</h2>
+        <p class="section-lead">LOY Pixel speaks the YS / YSTP01 Bluetooth LE protocol used by EXYC-A based
+          64×64 LED displays. We only call something verified when a maintainer has run it.</p>
+        <div class="table-wrap" role="region" aria-labelledby="hardware-title" tabindex="0">
+          <table>
+            <thead>
+              <tr><th scope="col">Display</th><th scope="col">Firmware</th><th scope="col">Status</th><th scope="col">Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">LOY 64×64 desk display (EXYC-A, Bluetooth name <code>YS…</code>)</th>
+                <td data-label="Firmware">V2.8.7</td>
+                <td data-label="Status"><span class="status status-ok">Verified</span></td>
+                <td data-label="Notes">Core features run by the maintainer on this display (connect, brightness, power, time sync,
+                  GIF and image upload, hardware clocks, double buffering, Repair).</td>
+              </tr>
+              <tr>
+                <th scope="row">LOY SPACE / LOY PLAY panels (EXYC-A)</th>
+                <td data-label="Firmware">V2.8.8</td>
+                <td data-label="Status"><span class="status status-warn">Reported</span></td>
+                <td data-label="Notes">Reported by another open-source project. Not tested by LOY Pixel.</td>
+              </tr>
+              <tr>
+                <th scope="row">LOY SPACE LED backpacks (Nyan Gear, LOY bags, rebrands)</th>
+                <td data-label="Firmware">various</td>
+                <td data-label="Status"><span class="status status-warn">Reported</span></td>
+                <td data-label="Notes">Same framing reported by other projects. Some use an older upload format that LOY Pixel does not support.</td>
+              </tr>
+              <tr>
+                <th scope="row">Anything else</th>
+                <td data-label="Firmware">?</td>
+                <td data-label="Status"><span class="status status-unknown">Unknown</span></td>
+                <td data-label="Notes">Try the simulator first, then <a href="https://github.com/WahdanZ/loy-pixel/issues/new?template=compatibility.md">send a compatibility report</a>.</td>
+              </tr>
+              <tr>
+                <th scope="row">iDotMatrix, iPixel Color / BK Light, Ulanzi / AWTRIX</th>
+                <td data-label="Firmware"></td>
+                <td data-label="Status"><span class="status status-bad">Not compatible</span></td>
+                <td data-label="Notes">Different protocols. LOY Pixel does not support them.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">Honest status: the transfer code comes from LOY Studio, where it runs on EXYC-A V2.8.7.
+          The LOY Pixel 1.x builds themselves have so far been tested with the simulator only.
+          Details and evidence levels: <a href="https://github.com/WahdanZ/loy-pixel/blob/main/docs/hardware/compatibility.md">compatibility notes</a>.</p>
+      </div>
+    </section>
+
+    <!-- ============================== FAQ ============================== -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap narrow">
+        <h2 id="faq-title">Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Is LOY Pixel an official app?</summary>
+            <p>No. It is an independent open-source project. It is not affiliated with, endorsed by or
+              supported by the display's maker or the LOY brands.</p>
+          </details>
+          <details>
+            <summary>Does it need the internet or an account?</summary>
+            <p>No. It controls the display over Bluetooth and works fully offline. There is no account,
+              telemetry or ads. It only goes online when you use the weather clock, GIF web search or the
+              update check (off by default).</p>
+          </details>
+          <details>
+            <summary>Which displays does it work with?</summary>
+            <p>64×64 Bluetooth LE displays that use the YS / YSTP01 protocol (EXYC-A). It is verified on the LOY
+              64×64 desk display with firmware V2.8.7. Other LOY SPACE / LOY PLAY panels and backpacks are reported
+              to use the same protocol but are untested here. iDotMatrix, iPixel and AWTRIX devices are not
+              compatible. See <a href="#hardware">Supported hardware</a>.</p>
+          </details>
+          <details>
+            <summary>Why does macOS or Windows show a security warning?</summary>
+            <p>The systems warn about apps that are not notarized by Apple or signed with a paid code-signing
+              certificate. The macOS app is ad-hoc signed but not notarized, and the Windows file is not
+              code-signed. The source code is public and the release files are built from it by GitHub Actions.
+              Prefer not to trust a download? Run it from source.</p>
+          </details>
+          <details>
+            <summary>Does the display keep working when my computer is off?</summary>
+            <p>Yes for what is already on it: hardware clocks run on the display's own clock and keep ticking.
+              The weekly schedule and playlist run inside LOY Pixel, so they need the app open. Storing schedules
+              on the display itself is experimental and off: on tested firmware it broke slot switching.
+              The Android (beta) app can control the display without a computer.</p>
+          </details>
+          <details>
+            <summary>Can I use it from my phone?</summary>
+            <p>Two ways. Use the Android (beta) app, which talks Bluetooth directly. Or turn on
+              <em>Use from your phone</em> in the desktop app and open it in any phone browser on the same Wi-Fi,
+              with a password.</p>
+          </details>
+          <details>
+            <summary>Can it break my display?</summary>
+            <p>LOY Pixel follows strict hardware rules learned on a real display: it only sends one packet at a
+              time and waits for the display to confirm, never sends firmware update commands and disconnects
+              cleanly on quit. If the program list gets stuck, <em>Repair display</em> resets it.
+              Use at your own risk, as with any independent tool.</p>
+          </details>
+          <details>
+            <summary>Can I automate it or use it with Home Assistant?</summary>
+            <p>There is a local REST API and a <code>loy-pixel</code> command line, so scripts and tools that can make
+              HTTP requests can drive it. There is no Home Assistant integration yet. See the
+              <a href="https://github.com/WahdanZ/loy-pixel/blob/main/docs/api.md">API docs</a>.</p>
+          </details>
+          <details>
+            <summary>Can I try it without a display?</summary>
+            <p>Yes. The built-in simulator shows what would be sent, without Bluetooth.</p>
+          </details>
+          <details>
+            <summary>Is it really free?</summary>
+            <p>Yes. MIT license, no paid tier, no locked features.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== TROUBLESHOOTING ============================== -->
+    <section class="section section-alt" id="help" aria-labelledby="help-title">
+      <div class="wrap">
+        <h2 id="help-title">Troubleshooting</h2>
+        <dl class="trouble">
+          <div>
+            <dt>The display is not found</dt>
+            <dd>Give it USB power and close the LOY phone app (one connection at a time). On macOS, allow
+              Bluetooth for LOY Pixel in <strong>System Settings → Privacy &amp; Security → Bluetooth</strong>.</dd>
+          </div>
+          <div>
+            <dt>The display is stuck or not found after a crash</dt>
+            <dd>If the app was killed without disconnecting, the display can stay half-connected. Unplug its USB
+              power for 3 seconds and plug it back in.</dd>
+          </div>
+          <div>
+            <dt>The factory logo appears or switching is stuck</dt>
+            <dd>Use <strong>Displays → Repair display</strong>. It resets the display's program list (stored
+              programs are erased) and restores your content.</dd>
+          </div>
+          <div>
+            <dt>Uploads take a few seconds</dt>
+            <dd>That is normal. LOY Pixel waits for the display to confirm each packet, because faster modes freeze it.</dd>
+          </div>
+          <div>
+            <dt>Video conversion fails</dt>
+            <dd>Install ffmpeg (<code>brew install ffmpeg</code> or <code>winget install ffmpeg</code>).</dd>
+          </div>
+        </dl>
+        <p class="fine">Still stuck? <a href="https://github.com/WahdanZ/loy-pixel/issues/new?template=bug_report.md">Open a bug report</a>
+          and include <em>Developer → Diagnostics → Copy for a bug report</em>.</p>
+      </div>
+    </section>
+
+    <!-- ============================== CONTRIBUTE ============================== -->
+    <section class="section" id="contribute" aria-labelledby="contribute-title">
+      <div class="wrap">
+        <h2 id="contribute-title">Help make it better</h2>
+        <ul class="cards cards-3">
+          <li class="card">
+            <h3>Test your display</h3>
+            <p>Reports from real hardware are the most useful thing you can send.</p>
+            <a href="https://github.com/WahdanZ/loy-pixel/issues/new?template=compatibility.md">Send a compatibility report</a>
+          </li>
+          <li class="card">
+            <h3>Report a bug</h3>
+            <p>Include the diagnostics from <em>Developer → Diagnostics</em>.</p>
+            <a href="https://github.com/WahdanZ/loy-pixel/issues">Open an issue</a>
+          </li>
+          <li class="card">
+            <h3>Contribute code</h3>
+            <p>Plain Python and HTML/CSS/JS, no build step. Read the hardware safety rules first.</p>
+            <a href="https://github.com/WahdanZ/loy-pixel/blob/main/CONTRIBUTING.md">Contributing guide</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================== LOY STUDIO ============================== -->
+    <section class="section studio" id="loy-studio" aria-labelledby="studio-title">
+      <div class="wrap narrow studio-box">
+        <h2 id="studio-title">Ready for a smarter desk?</h2>
+        <p>LOY Pixel gives you control over your LED display. LOY Studio connects your computer, phones, displays,
+          automations, and workspace into one intelligent, local-first desk ecosystem.</p>
+        <a class="btn btn-ghost" href="https://github.com/WahdanZ/loy-studio">Discover LOY Studio</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="brand-foot"><img src="assets/icon-192.png" alt="" width="24" height="24"> LOY Pixel</p>
+        <p class="fine">Free and open source under the
+          <a href="https://github.com/WahdanZ/loy-pixel/blob/main/LICENSE">MIT License</a>.</p>
+      </div>
+      <p class="fine disclaimer">LOY Pixel is an independent project. It is not affiliated with, endorsed by or
+        supported by the display's manufacturer or the LOY brands. "LOY", "LOY PLAY" and "LOY SPACE" are names
+        used by the display maker and its brands. Use at your own risk.</p>
+      <ul class="foot-links">
+        <li><a href="https://github.com/WahdanZ/loy-pixel">GitHub</a></li>
+        <li><a href="https://github.com/WahdanZ/loy-pixel/releases/latest">Releases</a></li>
+        <li><a href="https://github.com/WahdanZ/loy-pixel/blob/main/SECURITY.md">Security</a></li>
+        <li><a href="https://github.com/WahdanZ/loy-pixel/blob/main/NOTICE.md">Notice</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
