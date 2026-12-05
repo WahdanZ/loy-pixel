@@ -2,7 +2,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Bluetooth LE only. No INTERNET permission: LOY Pixel never talks to a server. -->
+    <!-- The display is controlled over Bluetooth LE only. INTERNET is used solely by the opt-in
+         updater (Settings > Updates, off by default): it asks GitHub for a newer release only when
+         the user turned checks on or tapped "Check now". No analytics, no account, no other servers. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Lets the user install a verified LOY Pixel update (Android still asks for confirmation). -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
     <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
 
     <!-- Android 12+ (API 31): scan without deriving location, then connect. -->
@@ -36,5 +42,9 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Result of the PackageInstaller session for an in-app update. -->
+        <receiver
+            android:name=".update.InstallResultReceiver"
+            android:exported="false" />
     </application>
 </manifest>

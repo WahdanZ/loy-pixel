@@ -41,6 +41,7 @@ import io.github.wahdanz.loypixel.ui.LoyTheme
 import io.github.wahdanz.loypixel.ui.OnboardingScreen
 import io.github.wahdanz.loypixel.ui.SettingsScreen
 import io.github.wahdanz.loypixel.ui.StudioScreen
+import io.github.wahdanz.loypixel.update.Updater
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -83,6 +84,7 @@ private fun Root() {
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(Unit) {
         DisplayController.autoConnectLastIfPermitted()
+        Updater.maybeAutoCheck() // no-op unless the user turned update checks on
         DisplayController.events.collect { snackbar.showSnackbar(it) }
     }
     val backStack by nav.currentBackStackEntryAsState()

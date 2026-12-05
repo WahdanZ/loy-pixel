@@ -7,6 +7,7 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import io.github.wahdanz.loypixel.data.Catalog
 import io.github.wahdanz.loypixel.data.LocalLibrary
 import io.github.wahdanz.loypixel.display.DisplayController
+import io.github.wahdanz.loypixel.update.Updater
 
 class LoyPixelApp : Application() {
     lateinit var catalog: Catalog
@@ -18,6 +19,7 @@ class LoyPixelApp : Application() {
         super.onCreate()
         instance = this
         DisplayController.init(this)
+        Updater.init(this, DisplayController.prefs)
         catalog = Catalog(this)
         library = LocalLibrary(this)
         // Leaving the app for a while disconnects gracefully (safety rule 5); coming back reconnects.

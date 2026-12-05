@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.StateFlow
 import org.json.JSONObject
 import java.io.File
 
-/** App settings, kept on the phone only (no backup, no network). */
+/** App settings, kept on the phone only (no backup; nothing here is ever sent anywhere). */
 class Prefs(context: Context) {
     private val sp: SharedPreferences = context.getSharedPreferences("loy_pixel", Context.MODE_PRIVATE)
 
@@ -42,6 +42,15 @@ class Prefs(context: Context) {
     var backgroundDisconnectMin: Int
         get() = sp.getInt("bg_disconnect_min", 2)
         set(v) = sp.edit().putInt("bg_disconnect_min", v).apply()
+
+    /** Opt-in update checks (off by default): the only thing in the app that uses the network. */
+    var updateChecks: Boolean
+        get() = sp.getBoolean("update_checks", false)
+        set(v) = sp.edit().putBoolean("update_checks", v).apply()
+
+    var lastUpdateCheckMs: Long
+        get() = sp.getLong("last_update_check_ms", 0L)
+        set(v) = sp.edit().putLong("last_update_check_ms", v).apply()
 
     private val _favorites = MutableStateFlow(sp.getStringSet("favorites", emptySet())!!.toSet())
     val favorites: StateFlow<Set<String>> = _favorites

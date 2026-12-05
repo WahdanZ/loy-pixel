@@ -85,8 +85,11 @@ android {
         applicationId = "io.github.wahdanz.loypixel"
         minSdk = 26
         targetSdk = 35
-        versionCode = 10100
-        versionName = "1.1.0-beta.1"
+        versionCode = 10102
+        versionName = "1.1.0-beta.2"
+        // Public half of the release-signing key (same as loy_pixel/update_signing.py). The in-app
+        // updater installs nothing whose SHA256SUMS.txt signature does not verify against it.
+        buildConfigField("String", "UPDATE_PUBLIC_KEY_HEX", "\"651c672047f5de0dcc6b48e7fdffc6b4fdd724e5acbadb467752e4efe486647a\"")
     }
 
     signingConfigs {
