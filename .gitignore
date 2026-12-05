@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Builds (never commit binaries)
+build/
+dist/
+*.spec
+*.stl
+*.3mf
+
+# Local user data and secrets
+.lan_auth.json
+.github_token
+.last_device.json
+.now_playing.json
+.display_state.json
+library.json
+schedule.json
+settings.json
+user_gifs/
+*.pem
+*.key
+.env
+
+# Node / editors / OS
+node_modules/
+.DS_Store
+.idea/
+.vscode/
+.claude/

@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loy-pixel"
+dynamic = ["version"]
+description = "Offline, open-source controller and creative studio for 64x64 LOY Bluetooth LED pixel displays."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "WahdanZ" }]
+keywords = ["led", "pixel", "matrix", "bluetooth", "ble", "loy", "64x64", "gif", "pixel-art", "clock"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Operating System :: MacOS",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Topic :: Home Automation",
+]
+dependencies = [
+  "aiohttp>=3.9",
+  "bleak>=0.22",
+  "Pillow>=10",
+  "qrcode>=7.4",
+  "certifi",
+  "truststore>=0.9",
+]
+
+[project.optional-dependencies]
+desktop = ["pywebview>=5"]
+dev = ["pytest>=8", "pyflakes", "pyinstaller>=6"]
+
+[project.scripts]
+loy-pixel = "loy_pixel.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/WahdanZ/loy-pixel"
+Issues = "https://github.com/WahdanZ/loy-pixel/issues"
+
+[tool.setuptools.dynamic]
+version = { file = "loy_pixel/VERSION" }
+
+[tool.setuptools.packages.find]
+include = ["loy_pixel*"]
+
+[tool.setuptools.package-data]
+loy_pixel = ["VERSION", "static/**/*", "gifs/*.gif"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

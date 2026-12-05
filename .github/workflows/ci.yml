@@ -1,0 +1,158 @@
+name: CI and release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Third-party actions are pinned to commit SHAs.
+jobs:
+  test:
+    name: Tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "20"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install aiohttp bleak Pillow qrcode certifi truststore pytest
+      - name: Python tests
+        run: pytest -q
+      - name: Syntax checks
+        run: |
+          python -m compileall -q loy_pixel desktop_app.py build_portable.py tools
+          for f in loy_pixel/static/js/*.js loy_pixel/static/js/views/*.js loy_pixel/static/sw.js; do
+            node --experimental-default-type=module --check "$f"
+          done
+      - name: JS protocol port matches Python byte for byte
+        run: |
+          python tools/gen_js_fixtures.py --check
+          cd mobile && node --test test/
+      - name: CLI and server smoke test
+        run: |
+          python -m loy_pixel --version
+          export LOY_PIXEL_DATA_DIR="$RUNNER_TEMP/loy-data"
+          python -m loy_pixel serve --port 18450 --strict-port &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:18450/api/status >/dev/null && break; sleep 1; done
+          python -m loy_pixel --url http://127.0.0.1:18450 connect --mock
+          python -m loy_pixel --url http://127.0.0.1:18450 gif 03_matrix_rain.gif
+          python -m loy_pixel --url http://127.0.0.1:18450 status
+          curl -sf http://127.0.0.1:18450/ | grep -q "LOY Pixel"
+          kill %1
+
+  build:
+    name: Build (${{ matrix.label }})
+    needs: test
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14
+            label: macOS
+            artifact: LOY-Pixel-macOS
+          - os: windows-latest
+            label: Windows
+            artifact: LOY-Pixel-Windows
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Install build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+      - name: Check the tag matches loy_pixel/VERSION
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: python
+        run: |
+          import os, pathlib, sys
+          tag = os.environ["GITHUB_REF_NAME"].lstrip("v")
+          ver = pathlib.Path("loy_pixel/VERSION").read_text().strip()
+          print("tag", tag, "VERSION", ver)
+          sys.exit(0 if tag == ver else "Tag and loy_pixel/VERSION differ")
+      - name: Build
+        run: python build_portable.py
+      - name: Smoke-test the built app (no Bluetooth, no GUI)
+        shell: bash
+        run: |
+          export LOY_PIXEL_DATA_DIR="$RUNNER_TEMP/loy-selftest"
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            "dist/LOY Pixel.app/Contents/MacOS/LOY Pixel" --self-test
+          else
+            "dist/LOY Pixel.exe" --self-test
+          fi
+      - name: Package macOS
+        if: runner.os == 'macOS'
+        run: cd dist && ditto -c -k --keepParent "LOY Pixel.app" ../LOY-Pixel-macOS.zip
+      - name: Package Windows
+        if: runner.os == 'Windows'
+        shell: bash
+        run: cp "dist/LOY Pixel.exe" LOY-Pixel-Windows.exe
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: |
+            LOY-Pixel-macOS.zip
+            LOY-Pixel-Windows.exe
+          if-no-files-found: ignore
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Checksums
+        run: |
+          cd artifacts && sha256sum LOY-Pixel-* > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - name: Release notes from CHANGELOG
+        run: |
+          ver="${GITHUB_REF_NAME#v}"
+          awk -v v="## $ver" 'index($0, v)==1 {p=1; next} /^## / && p {exit} p' CHANGELOG.md > notes.md
+          cat >> notes.md <<'NOTES'
+
+          ### Downloads
+          - **macOS:** `LOY-Pixel-macOS.zip`. Ad-hoc signed, **not notarized**: right-click → Open the first time.
+          - **Windows:** `LOY-Pixel-Windows.exe`. **Not code-signed**: SmartScreen may warn (More info → Run anyway).
+          - Any OS from source: see the README.
+          - `SHA256SUMS.txt` lists checksums of the downloads.
+          NOTES
+      - name: Pre-release?
+        id: pre
+        run: |
+          case "$GITHUB_REF_NAME" in *-*) echo "pre=true" >> "$GITHUB_OUTPUT";; *) echo "pre=false" >> "$GITHUB_OUTPUT";; esac
+      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+        with:
+          name: LOY Pixel ${{ github.ref_name }}
+          body_path: notes.md
+          prerelease: ${{ steps.pre.outputs.pre }}
+          files: |
+            artifacts/LOY-Pixel-macOS.zip
+            artifacts/LOY-Pixel-Windows.exe
+            artifacts/SHA256SUMS.txt
+          fail_on_unmatched_files: true

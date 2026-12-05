@@ -1,0 +1,7 @@
+{
+  "name": "loy-pixel-protocol-js",
+  "private": true,
+  "type": "module",
+  "description": "JavaScript port of the LOY Pixel BLE protocol (for Web Bluetooth / mobile shells). Golden fixtures come from the Python implementation.",
+  "scripts": { "test": "node --test test/" }
+}
