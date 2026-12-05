@@ -1,0 +1,11 @@
+# Local machine / build output (never commit)
+local.properties
+build/
+.gradle/
+.kotlin/
+.idea/
+*.iml
+captures/
+# Signing keys are never committed: CI decodes them from secrets
+*.keystore
+*.jks
