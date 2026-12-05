@@ -63,7 +63,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-14
+          - os: macos-latest
             label: macOS
             artifact: LOY-Pixel-macOS
           - os: windows-latest
