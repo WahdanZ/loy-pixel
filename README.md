@@ -160,7 +160,8 @@ than `scan` and `serve` talk to the running app.
 
 - No account, analytics, telemetry or ads. No feature is locked.
 - Internet only when you ask: weather clock (city name → open-meteo.com), GIF web search (search words →
-  Wikimedia Commons), optional update check (api.github.com, off by default, never installs).
+  Wikimedia Commons), optional update check (api.github.com, off by default). Updates install only when you click
+  *Install update*, and only after the release's Ed25519 signature and checksum verify.
 - Data lives in your user folder: `~/Library/Application Support/LOY Pixel` (macOS),
   `%APPDATA%\LOY Pixel` (Windows), `~/.local/share/loy-pixel` (Linux).
 

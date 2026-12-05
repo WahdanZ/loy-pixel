@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.0-beta.2 (2026-12-05)
+
+**New**
+- **In-app updates (desktop and Android).** Turn on *Settings → Updates → Check for new releases*, or
+  press *Check now*. When a new version exists, *Install update* downloads it, checks its Ed25519
+  signature and checksum, disconnects the display safely, and restarts as the new version. Nothing is
+  ever installed without your click, and nothing unverified is installed at all.
+  - macOS and Windows apps replace themselves; running from source shows the release page instead.
+  - Android uses the system installer (allow "Install unknown apps" for LOY Pixel once).
+- Releases are now signed: `SHA256SUMS.txt.sig` is published next to the checksums.
+- The Android app is now signed with a permanent LOY Pixel key.
+
+**Note for Android 1.1.0-beta.1 users:** that build was signed with a temporary key. Uninstall it once,
+then install 1.1.0-beta.2; later updates install in place.
+
+**Changed**
+- The Android app now has the internet permission, used only by the update check you turn on.
+
+
 ## 1.1.0-beta.1 (2026-12-05)
 
 **New**

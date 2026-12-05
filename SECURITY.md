@@ -10,5 +10,6 @@ What LOY Pixel does to protect you:
   use it only on a network you trust.
 - Host and Origin checks block other websites (DNS rebinding, cross-site requests).
 - Repair, password, sessions, update check and network settings are only accepted from this computer.
-- The update check never downloads or runs code.
+- Updates install only on a click on this computer, and only after the Ed25519 signature over
+  `SHA256SUMS.txt` and the file's SHA-256 both verify. Downloads come only from GitHub over HTTPS.
 - Refuses firmware (OTA) frames and unsafe transfer modes that can damage or freeze a display.

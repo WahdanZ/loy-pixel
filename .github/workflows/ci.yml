@@ -146,9 +146,19 @@ jobs:
           LOY_PIXEL_KEY_ALIAS: ${{ secrets.LOY_PIXEL_KEY_ALIAS }}
           LOY_PIXEL_KEY_PASSWORD: ${{ secrets.LOY_PIXEL_KEY_PASSWORD }}
         run: |
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ -z "$LOY_PIXEL_KEYSTORE_B64" ]; then
+            echo "::error::Release APKs must be signed with the LOY Pixel key (LOY_PIXEL_KEYSTORE_* secrets), or in-app updates break"
+            exit 1
+          fi
           cd android && chmod +x gradlew
           ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleRelease
           cp app/build/outputs/apk/release/*.apk ../LOY-Pixel-Android.apk
+      - name: Check the APK is signed with the LOY Pixel release key
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$APKSIGNER" verify --print-certs LOY-Pixel-Android.apk | tee certs.txt
+          grep -qi "SHA-256 digest: 426072831443feecf5ad1e50b73eee9e538b5c69ad849d6cda8e1f2ceaff7be0" certs.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: LOY-Pixel-Android
@@ -171,6 +181,10 @@ jobs:
       - name: Checksums
         run: |
           cd artifacts && sha256sum LOY-Pixel-* > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - name: Sign checksums for the in-app updaters
+        env:
+          LOY_PIXEL_UPDATE_SIGNING_KEY: ${{ secrets.LOY_PIXEL_UPDATE_SIGNING_KEY }}
+        run: python3 tools/sign_release.py sign artifacts/SHA256SUMS.txt
       - name: Release notes from CHANGELOG
         run: |
           ver="${GITHUB_REF_NAME#v}"
@@ -182,7 +196,7 @@ jobs:
           - **Windows (x64):** `LOY-Pixel-Windows.exe`, portable, no installer. **Not code-signed**: SmartScreen may warn (More info → Run anyway).
           - **Android (beta):** `LOY-Pixel-Android.apk`. Sideload it (allow installs from your browser/file manager). Talks to the display directly over Bluetooth, no computer needed.
           - Any OS from source: see the README.
-          - `SHA256SUMS.txt` lists checksums of the downloads.
+          - `SHA256SUMS.txt` lists checksums of the downloads; `SHA256SUMS.txt.sig` is its Ed25519 signature, checked by the in-app updaters.
           NOTES
       - name: Pre-release?
         id: pre
@@ -201,4 +215,5 @@ jobs:
             artifacts/LOY-Pixel-Windows.exe
             artifacts/LOY-Pixel-Android.apk
             artifacts/SHA256SUMS.txt
+            artifacts/SHA256SUMS.txt.sig
           fail_on_unmatched_files: true

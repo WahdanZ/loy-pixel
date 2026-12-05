@@ -186,7 +186,7 @@ async function boot() {
   if (auth && auth.is_local && store.settings && store.settings.update_check) {
     api("/api/update/check", { quiet: true }).then((r) => {
       if (!r.update_available) return;
-      document.getElementById("sideFoot").append(" · ", h("a", { href: r.release_url, target: "_blank", rel: "noopener" }, `${r.latest} available`));
+      document.getElementById("sideFoot").append(" · ", h("a", { href: "#/settings" }, `${r.latest} available`));
     }).catch(() => {});
   }
 

@@ -60,7 +60,8 @@ Timers, games and text programs come from the vendor app and are untested on har
 | POST | `/api/work_schedule/apply`, `/test_rule`, `/preset` | |
 | POST | `/api/playlist/next` | `{}` |
 | GET/POST | `/api/settings` | Partial update; unknown keys rejected |
-| GET | `/api/update/check` | Local only; asks GitHub, never installs |
+| GET | `/api/update/check` | Local only; asks GitHub for the newest release |
+| POST | `/api/update/install` | Local only; downloads, verifies the signature and checksum, then restarts as the new version (packaged macOS/Windows app) |
 
 ## Developer
 

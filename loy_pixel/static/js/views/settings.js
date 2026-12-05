@@ -68,20 +68,38 @@ function remote(local) {
 
 function updates(local) {
   const s = store.settings || {};
-  const out = h("div", { class: "muted small" });
+  const out = h("div", { class: "stack small", style: "margin-top:10px" });
   const box = h("div", { class: "card" }, h("div", { class: "card-head" }, h("h2", {}, "Updates")),
-    h("p", { class: "muted small" }, `You have LOY Pixel ${store.version || ""}. LOY Pixel never updates itself: it can only tell you when a new release is out.`));
-  if (local) {
-    box.append(sw("Check for new releases", "Asks api.github.com once at start-up. Off by default.", !!s.update_check, (v) => saveSetting({ update_check: v })),
-      h("div", { class: "row", style: "margin-top:10px" }, h("button", { class: "btn sm", onclick: async (e) => {
-        e.currentTarget.disabled = true;
-        const r = await api("/api/update/check", { quiet: true }).catch((err) => err.data || { error: err.message });
-        e.currentTarget.disabled = false;
-        out.replaceChildren(r.error ? `Could not check: ${r.error}` : r.update_available
-          ? h("span", {}, `LOY Pixel ${r.latest} is available. `, h("a", { href: r.release_url, target: "_blank", rel: "noopener" }, "Release notes and downloads"))
-          : "You are up to date.");
-      } }, "Check now"), out));
-  }
+    h("p", { class: "muted small" }, `You have LOY Pixel ${store.version || ""}. Updates are never installed without your click, and only after their signature checks out.`));
+  if (!local) { box.append(h("p", { class: "muted small" }, "Updates are managed on the computer running LOY Pixel.")); return box; }
+  const install = async (e, r) => {
+    if (!(await confirmDialog({ title: `Install LOY Pixel ${r.latest}?`, body: "LOY Pixel downloads the update, checks its signature, disconnects your display safely, then restarts as the new version. This takes about a minute.", ok: "Install and restart" }))) return;
+    e.currentTarget.disabled = true;
+    out.replaceChildren(h("div", {}, "Downloading and verifying…"));
+    try {
+      await api("/api/update/install", { body: {} });
+      out.replaceChildren(h("div", {}, `Installing ${r.latest}. LOY Pixel will close and open again in a few seconds.`));
+    } catch (err) {
+      e.currentTarget.disabled = false;
+      out.replaceChildren(h("div", { class: "callout warn small" }, (err.data && err.data.error) || err.message || "Update failed"), h("a", { href: r.release_url, target: "_blank", rel: "noopener" }, "Download it from the release page instead"));
+    }
+  };
+  const show = (r) => {
+    if (r.error) { out.replaceChildren(`Could not check: ${r.error}`); return; }
+    if (!r.update_available) { out.replaceChildren("You are up to date."); return; }
+    out.replaceChildren(
+      h("div", {}, h("b", {}, `LOY Pixel ${r.latest} is available.`), " ", h("a", { href: r.release_url, target: "_blank", rel: "noopener" }, "What's new")),
+      r.can_install
+        ? h("div", { class: "row" }, h("button", { class: "btn primary sm", onclick: (e) => install(e, r) }, "Install update"))
+        : h("div", { class: "muted" }, r.install_note || "", " ", h("a", { href: r.release_url, target: "_blank", rel: "noopener" }, "Open the release page")));
+  };
+  box.append(sw("Check for new releases", "Asks api.github.com once at start-up. Off by default. Nothing is installed without your click.", !!s.update_check, (v) => saveSetting({ update_check: v })),
+    h("div", { class: "row", style: "margin-top:10px" }, h("button", { class: "btn sm", onclick: async (e) => {
+      e.currentTarget.disabled = true;
+      const r = await api("/api/update/check", { quiet: true }).catch((err) => err.data || { error: err.message });
+      e.currentTarget.disabled = false;
+      show(r);
+    } }, "Check now")), out);
   return box;
 }
 
@@ -90,7 +108,7 @@ function privacy() {
     h("ul", { class: "muted small", style: "margin:0;padding-left:18px" },
       h("li", {}, "No account, no analytics, no telemetry, no ads."),
       h("li", {}, "Everything runs on this computer and talks to the display over Bluetooth."),
-      h("li", {}, "Internet is used only when you ask for it: Weather clock (city name to open-meteo.com), Library web search (search words to Wikimedia Commons), and the optional update check (api.github.com)."),
+      h("li", {}, "Internet is used only when you ask for it: Weather clock (city name to open-meteo.com), Library web search (search words to Wikimedia Commons), and the optional update check (api.github.com, plus the download from GitHub when you install an update)."),
       h("li", {}, "Your settings, artwork and schedule are stored in your user data folder, never inside the app.")));
 }
 
