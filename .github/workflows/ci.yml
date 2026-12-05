@@ -66,6 +66,11 @@ jobs:
           - os: macos-latest
             label: macOS
             artifact: LOY-Pixel-macOS
+            suffix: ""
+          - os: macos-15-intel
+            label: macOS Intel
+            artifact: LOY-Pixel-macOS-Intel
+            suffix: "-Intel"
           - os: windows-latest
             label: Windows
             artifact: LOY-Pixel-Windows
@@ -99,9 +104,17 @@ jobs:
           else
             "dist/LOY Pixel.exe" --self-test
           fi
-      - name: Package macOS
+      - name: Package macOS (zip + dmg)
         if: runner.os == 'macOS'
-        run: cd dist && ditto -c -k --keepParent "LOY Pixel.app" ../LOY-Pixel-macOS.zip
+        env:
+          SUFFIX: ${{ matrix.suffix }}
+        run: |
+          cd dist
+          ditto -c -k --keepParent "LOY Pixel.app" "../LOY-Pixel-macOS${SUFFIX}.zip"
+          mkdir -p dmg && cp -R "LOY Pixel.app" dmg/ && ln -s /Applications dmg/Applications
+          hdiutil create -volname "LOY Pixel" -srcfolder dmg -ov -format UDZO "../LOY-Pixel-macOS${SUFFIX}.dmg"
+          hdiutil verify "../LOY-Pixel-macOS${SUFFIX}.dmg"
+          file "LOY Pixel.app/Contents/MacOS/LOY Pixel"
       - name: Package Windows
         if: runner.os == 'Windows'
         shell: bash
@@ -110,13 +123,41 @@ jobs:
         with:
           name: ${{ matrix.artifact }}
           path: |
-            LOY-Pixel-macOS.zip
+            LOY-Pixel-macOS*.zip
+            LOY-Pixel-macOS*.dmg
             LOY-Pixel-Windows.exe
-          if-no-files-found: ignore
+          if-no-files-found: error
+
+  android:
+    name: Build (Android)
+    needs: test
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Unit tests and release APK
+        env:
+          LOY_PIXEL_KEYSTORE_B64: ${{ secrets.LOY_PIXEL_KEYSTORE_B64 }}
+          LOY_PIXEL_KEYSTORE_PASSWORD: ${{ secrets.LOY_PIXEL_KEYSTORE_PASSWORD }}
+          LOY_PIXEL_KEY_ALIAS: ${{ secrets.LOY_PIXEL_KEY_ALIAS }}
+          LOY_PIXEL_KEY_PASSWORD: ${{ secrets.LOY_PIXEL_KEY_PASSWORD }}
+        run: |
+          cd android && chmod +x gradlew
+          ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleRelease
+          cp app/build/outputs/apk/release/*.apk ../LOY-Pixel-Android.apk
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: LOY-Pixel-Android
+          path: LOY-Pixel-Android.apk
+          if-no-files-found: error
 
   release:
     name: Publish GitHub Release
-    needs: build
+    needs: [build, android]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
@@ -137,8 +178,9 @@ jobs:
           cat >> notes.md <<'NOTES'
 
           ### Downloads
-          - **macOS:** `LOY-Pixel-macOS.zip`. Ad-hoc signed, **not notarized**: right-click → Open the first time.
-          - **Windows:** `LOY-Pixel-Windows.exe`. **Not code-signed**: SmartScreen may warn (More info → Run anyway).
+          - **macOS (Apple Silicon):** `LOY-Pixel-macOS.dmg` (or `.zip`). **macOS (Intel):** `LOY-Pixel-macOS-Intel.dmg` (or `.zip`). Ad-hoc signed, **not notarized**: right-click → Open the first time.
+          - **Windows (x64):** `LOY-Pixel-Windows.exe`, portable, no installer. **Not code-signed**: SmartScreen may warn (More info → Run anyway).
+          - **Android (beta):** `LOY-Pixel-Android.apk`. Sideload it (allow installs from your browser/file manager). Talks to the display directly over Bluetooth, no computer needed.
           - Any OS from source: see the README.
           - `SHA256SUMS.txt` lists checksums of the downloads.
           NOTES
@@ -153,6 +195,10 @@ jobs:
           prerelease: ${{ steps.pre.outputs.pre }}
           files: |
             artifacts/LOY-Pixel-macOS.zip
+            artifacts/LOY-Pixel-macOS.dmg
+            artifacts/LOY-Pixel-macOS-Intel.zip
+            artifacts/LOY-Pixel-macOS-Intel.dmg
             artifacts/LOY-Pixel-Windows.exe
+            artifacts/LOY-Pixel-Android.apk
             artifacts/SHA256SUMS.txt
           fail_on_unmatched_files: true

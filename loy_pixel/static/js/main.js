@@ -81,11 +81,26 @@ function updateTransfer(tr) {
   document.getElementById("transferBar").style.width = `${pct}%`;
 }
 
+let wsDelay = 1500;
+let wsWasOpen = false;
+
+function serverUnreachable() {
+  // The app server (desktop app / `loy-pixel`) stopped, or the phone left the Wi-Fi.
+  const pill = document.getElementById("connPill");
+  pill.querySelector(".dot").className = "dot bad";
+  pill.querySelector("span:last-child").textContent = "Can't reach LOY Pixel, retrying…";
+}
+
 function connectWs() {
   const proto = location.protocol === "https:" ? "wss" : "ws";
   const ws = new WebSocket(`${proto}://${location.host}/ws`);
   let ping;
-  ws.onopen = () => { ping = setInterval(() => ws.readyState === 1 && ws.send("ping"), 20000); };
+  ws.onopen = () => {
+    wsDelay = 1500;
+    if (wsWasOpen) api("/api/status", { quiet: true }).then((st) => { store.set({ status: st }); updatePill(st); }).catch(() => {});
+    wsWasOpen = true;
+    ping = setInterval(() => ws.readyState === 1 && ws.send("ping"), 20000);
+  };
   ws.onmessage = (ev) => {
     let msg;
     try { msg = JSON.parse(ev.data); } catch (_) { return; }
@@ -94,7 +109,12 @@ function connectWs() {
     else if (msg.event === "settings_update") { store.set({ settings: msg.data }); applyTheme(msg.data.theme); }
     else window.dispatchEvent(new CustomEvent(`loy:${msg.event}`, { detail: msg.data }));
   };
-  ws.onclose = () => { clearInterval(ping); setTimeout(connectWs, 2500); };
+  ws.onclose = () => {
+    clearInterval(ping);
+    if (wsWasOpen) serverUnreachable();
+    setTimeout(connectWs, wsDelay);
+    wsDelay = Math.min(wsDelay * 2, 15000);
+  };
 }
 
 function applyTheme(theme) {

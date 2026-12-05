@@ -35,9 +35,11 @@ function remote(local) {
   const box = h("div", { class: "card" });
   const s = store.settings || {};
   box.append(h("div", { class: "card-head" }, h("h2", {}, "Use from your phone (same Wi-Fi)")));
+  box.append(h("div", { class: "callout warn small", role: "note" },
+    "Wi-Fi access uses plain, unencrypted HTTP. Turn it on only on a home network you trust, protect it with a password, and never expose LOY Pixel to the internet (no port forwarding)."));
   if (!local) { box.append(h("p", { class: "muted" }, "Remote access is managed on the computer running LOY Pixel.")); return box; }
   box.append(
-    sw("Allow devices on my Wi-Fi", "Takes effect the next time LOY Pixel starts. Plain HTTP on your local network only: use a network you trust.", !!s.lan_enabled, async (v) => {
+    sw("Allow devices on my Wi-Fi", "Takes effect the next time LOY Pixel starts.", !!s.lan_enabled, async (v) => {
       await saveSetting({ lan_enabled: v });
       toast("Saved. Restart LOY Pixel to apply.", "ok");
     }));

@@ -67,7 +67,7 @@ function gifTile(g, repaint) {
     h("button", { class: "fav", "aria-label": `Favorite ${g.label}`, "aria-pressed": String(isFav(g.file)),
       onclick: async (e) => { e.stopPropagation(); await toggleFav(g); repaint(); } }, "★"),
     h("div", { class: "led" }, h("img", { src: g.url, alt: "", loading: "lazy" })),
-    h("span", { class: "t-name" }, `${g.emoji || ""} ${g.label}`.trim()),
+    h("span", { class: "t-name" }, g.emoji ? h("span", { class: "t-emoji", "aria-hidden": "true" }, g.emoji) : null, g.label),
     h("span", { class: "t-sub" }, g.blurb || ""));
 }
 

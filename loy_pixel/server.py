@@ -2576,6 +2576,16 @@ async def handle_service_worker(_req: web.Request) -> web.StreamResponse:
     return resp
 
 
+async def _cache_headers(req: web.Request, resp: web.StreamResponse) -> None:
+    """App files must revalidate (ETag) so an update never runs stale JavaScript; your own GIFs stay private."""
+    if "Cache-Control" in resp.headers:
+        return
+    if req.path.startswith("/user_gifs/"):
+        resp.headers["Cache-Control"] = "private, no-cache"
+    elif req.path == "/" or req.path.startswith("/static/"):
+        resp.headers["Cache-Control"] = "no-cache"
+
+
 def create_app() -> web.Application:
     app = web.Application(
         client_max_size=32 * 1024 * 1024,
@@ -2585,6 +2595,7 @@ def create_app() -> web.Application:
     # on_shutdown runs for SIGINT/SIGTERM (web.run_app) and AppRunner.cleanup() (desktop app)
     app.on_shutdown.append(_shutdown_ble_hook)
     app.on_cleanup.append(_stop_bg_tasks)
+    app.on_response_prepare.append(_cache_headers)
     app[WEBVIEW_LOOPBACK_KEY] = {}
     r = app.router
     r.add_get("/", handle_index)

@@ -6,13 +6,17 @@ export async function render(el) {
   const quick = h("div", { class: "card" });
   const recent = h("div", { class: "card" });
   const favs = h("div", { class: "card" });
-  el.append(head, nowCard, h("div", { class: "grid-2", style: "margin-top:16px" }, quick, favs), recent);
+  const starter = h("div", { class: "card", style: "margin-top:16px" });
+  el.append(head, nowCard, starter, h("div", { class: "grid-2", style: "margin-top:16px" }, quick, favs), recent);
 
   const paint = (st) => {
     nowCard.replaceChildren(nowPlaying(st));
     quick.replaceChildren(...quickControls(st));
     recent.replaceChildren(...recentList(st));
+    const on = connected();
+    if (on !== starterOn) { starterOn = on; starter.replaceChildren(...quickStart()); }
   };
+  let starterOn = null;
   paint(store.status);
   renderFavorites(favs);
   return store.on((s) => paint(s.status));
@@ -41,6 +45,31 @@ function nowPlaying(st) {
         st.schedule_summary && st.schedule_summary.enabled
           ? [h("dt", {}, "Schedule"), h("dd", {}, (st.schedule_summary.active && st.schedule_summary.active.name) || "On, nothing active now")] : null),
       st.mode === "mock" ? h("div", {}, h("span", { class: "badge sim" }, "Simulated: nothing is sent over Bluetooth")) : null));
+}
+
+// One-tap content for the first minutes: the shortest path from "connected" to "something on my display".
+const STARTERS = [
+  ["42_synthwave_highway.gif", "Synthwave"], ["46_northern_lights.gif", "Northern Lights"], ["29_aquarium.gif", "Aquarium"],
+  ["31_sleeping_cat.gif", "Sleeping Cat"], ["02_pulsing_heart.gif", "Heart"], ["57_koi_pond.gif", "Koi Pond"], ["55_midnight_city.gif", "Midnight City"], ["43_midnight_campfire.gif", "Campfire"],
+];
+
+function quickStart() {
+  const on = connected();
+  const send = (fn, label) => async (e) => {
+    if (!connected()) { toast("Connect a display first", "error"); return; }
+    await act(e.currentTarget, fn, `Sent ${label}`);
+  };
+  const tiles = h("div", { class: "tiles quick-tiles" },
+    h("button", { class: "tile", "aria-disabled": String(!on), onclick: send(() => api("/api/hw_text_clock", { body: { shape: "hw_neon_ring", color: "#05d9e8", accent: "#ff2a6d" } }), "Neon clock") },
+      ledPreview("/api/hw_clock_preview/hw_neon_ring?color=%2305d9e8&accent=%23ff2a6d", { alt: "Neon clock" }), h("span", { class: "t-name" }, "Clock"), h("span", { class: "t-sub" }, "Keeps time on its own")),
+    ...STARTERS.map(([file, label]) => h("button", { class: "tile", "aria-disabled": String(!on), onclick: send(() => api("/api/gif_pack/send", { body: { file } }), label) },
+      ledPreview(`/gifs/${encodeURIComponent(file)}`, { alt: label }), h("span", { class: "t-name" }, label))));
+  return [
+    h("div", { class: "card-head" }, h("h2", {}, "Quick start"),
+      h("div", { class: "row" }, h("a", { class: "btn sm", href: "#/library" }, "All animations"), h("a", { class: "btn sm", href: "#/clocks" }, "All clocks"))),
+    h("p", { class: "muted small" }, on ? "Tap one to show it on your display." : "Connect a display (or the simulator) first, then tap one to show it."),
+    tiles,
+  ];
 }
 
 function quickControls(st) {

@@ -196,3 +196,30 @@ def test_removed_features_have_no_routes():
     paths = {getattr(r.resource, "canonical", "") for r in app.router.routes()}
     for gone in ("/api/desk", "/api/transit", "/api/calendar", "/api/hydration", "/api/system_stats", "/display"):
         assert not any(p.startswith(gone) for p in paths), gone
+
+
+def test_user_gifs_need_lan_password(as_lan_client):
+    """Your own GIFs are private: phones on Wi-Fi must log in before they can fetch them."""
+    lan = as_lan_client
+    S.USER_GIFS_DIR.mkdir(parents=True, exist_ok=True)
+    (S.USER_GIFS_DIR / "mine.gif").write_bytes(b"GIF89a")
+
+    async def body(c):
+        assert (await c.get("/user_gifs/mine.gif")).status == 200  # this computer
+        assert (await c.get("/user_gifs/mine.gif", headers=lan)).status == 401
+        assert (await c.get("/gifs/" + next(S.GIFS_DIR.glob("*.gif")).name, headers=lan)).status == 200
+        assert (await c.post("/api/auth/set_password", json={"password": "secret-pw"})).status == 200
+        r = await c.post("/api/auth/login", json={"password": "secret-pw"}, headers=lan)
+        assert r.status == 200
+        tok = (await r.json()).get("token") or r.cookies["loy_session"].value
+        assert (await c.get("/user_gifs/mine.gif", headers={**lan, "X-LOY-Token": tok})).status == 200
+
+    run(body)
+
+
+def test_app_files_revalidate_so_updates_never_run_stale_js():
+    async def body(c):
+        r = await c.get("/static/js/main.js")
+        assert r.status == 200 and r.headers.get("Cache-Control") == "no-cache"
+        assert (await c.get("/")).headers.get("Cache-Control") == "no-cache"
+    run(body)

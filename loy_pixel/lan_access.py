@@ -110,7 +110,6 @@ async def local_auth_middleware(req: web.Request, handler):
         or req.path in PUBLIC_PATHS
         or req.path.startswith("/static/")
         or req.path.startswith("/gifs/")
-        or req.path.startswith("/user_gifs/")
         or req.path.startswith("/api/hw_clock_preview/")
         or req.path in ("/manifest.json", "/sw.js")
     ):
