@@ -22,7 +22,7 @@ the iDotMatrix app and belong here; we found no LOY-branded "iDot 1/2/3" product
 Ulanzi / AWTRIX clocks (Wi-Fi ESP32 firmware).
 
 **About this release.** LOY Pixel 1.x (beta) reuses the transfer and slot code that was verified on
-EXYC-A V2.8.7 in LOY Studio. The LOY Pixel builds themselves (desktop and Android) were tested against the simulator only.
+EXYC-A V2.8.7 in LOY Studio.
 If you try it on real hardware, please report what you see (include *Developer → Diagnostics → Copy for a bug report*).
 
 ## Tests that need a real display

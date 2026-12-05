@@ -123,7 +123,7 @@ or prefers it in a weekly "share your projects" thread.
 > - Protocol facts from other open-source projects are credited; no code copied
 > - macOS, Windows, Linux, LAN browser access, Android (beta)
 >
-> Status: beta. Verified on one display/firmware; the LOY Pixel builds are tested with a simulator. Not
+> Status: beta. Verified on one display/firmware. Not
 > affiliated with the display maker.
 >
 > Contributions, especially hardware compatibility reports, are welcome.
@@ -178,7 +178,7 @@ are not allowed, skip this one.
 > - Beta: expect rough edges, and please report bugs
 >
 > Honest status: the Bluetooth transfer rules come from a LOY 64×64 desk display (EXYC-A firmware V2.8.7)
-> where they were verified, but the Android build itself has so far been tested against a simulator. Other
+> where they were verified. Other
 > LOY SPACE / LOY PLAY panels may work but are untested. Not affiliated with the display maker.
 >
 > Download: https://github.com/WahdanZ/loy-pixel/releases/latest

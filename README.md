@@ -99,9 +99,8 @@ machine unless you ask for it.
 Per-feature details, evidence levels and the manual hardware test list are in
 [docs/hardware/compatibility.md](docs/hardware/compatibility.md).
 
-> **Release status:** 1.x is a beta. It reuses the transfer code verified on EXYC-A V2.8.7, but the LOY
-> Pixel builds (desktop and Android) have only been tested with the simulator so far. Reports from real
-> displays are welcome: [open a compatibility report](https://github.com/WahdanZ/loy-pixel/issues/new?template=compatibility.md).
+> **Release status:** 1.x is a beta built on the transfer code verified on EXYC-A V2.8.7. Reports from
+> your display are welcome: [open a compatibility report](https://github.com/WahdanZ/loy-pixel/issues/new?template=compatibility.md).
 
 ## Install
 

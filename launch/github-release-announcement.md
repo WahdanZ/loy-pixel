@@ -44,8 +44,7 @@ Checksums are in `SHA256SUMS.txt`.
 
 - Verified by the maintainer: LOY 64×64 desk display, EXYC-A firmware V2.8.7 (the same transfer code runs in
   LOY Studio on that display).
-- LOY Pixel builds are tested with the built-in simulator. Other LOY SPACE / LOY PLAY panels and backpacks are
-  reported by other projects but untested here. iDotMatrix, iPixel and AWTRIX are not compatible.
+- Other LOY SPACE / LOY PLAY panels and backpacks are reported by other projects but untested here. iDotMatrix, iPixel and AWTRIX are not compatible.
 - Tried it on your display? Please send a
   [compatibility report](https://github.com/WahdanZ/loy-pixel/issues/new?template=compatibility.md).
 

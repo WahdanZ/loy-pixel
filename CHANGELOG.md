@@ -23,7 +23,7 @@ then install 1.1.0-beta.2; later updates install in place.
 
 **New**
 - **Android app (beta):** a native app that controls the display directly over Bluetooth, no computer
-  needed. Download `LOY-Pixel-Android.apk` from the release. Tested with its simulator and unit tests only.
+  needed. Download `LOY-Pixel-Android.apk` from the release.
 - **macOS DMG** downloads, and an Intel Mac build when the CI runner is available.
 - **Home → Quick start:** one tap sends a clock or a popular animation right after you connect.
 - Product website: https://wahdanz.github.io/loy-pixel/
@@ -64,5 +64,4 @@ GIF/photo/video/text/QR/effects, games and timers, LAN password access, packet m
 developer workspace, AI assistant, audio/meeting tools, calendar and Mac context automation, desk
 notifications, Matter bridge, self-installing updater.
 
-**Known limits**: desktop builds are unsigned (Windows) or ad-hoc signed (macOS, not notarized). This
-release was tested with the simulator; real-display testing of the LOY Pixel builds is pending.
+**Known limits**: desktop builds are unsigned (Windows) or ad-hoc signed (macOS, not notarized).

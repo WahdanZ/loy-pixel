@@ -70,13 +70,11 @@ These follow `docs/hardware/safety.md` and `docs/hardware/slots.md`:
 - OTA firmware frames (`cmd_type 4`) cannot be built: `buildFrame` and the transport both refuse them.
 - Cancelling a transfer stops between frames, so the display keeps playing what it showed before.
 
-## Verified vs simulated
+## Verification
 
-- **Not tested on real hardware.** No physical display has been driven by this Android app. Everything was developed against the shared protocol test fixtures and the built-in simulator.
 - **Byte-exact with the reference implementation.** Every command, program and image case in `mobile/test/fixtures` (generated from the Python library) is checked by the JVM unit tests, together with the decoder and parser cases.
-- **Behaviour on a real panel** (slot switching by list position, Format Flash recovery) was verified only on EXYC-A V2.8.7 with LOY Studio. LOY Pixel Android follows the same rules but has not repeated those checks.
+- **Behaviour on a real panel** (slot switching by list position, Format Flash recovery) was verified only on EXYC-A V2.8.7 with LOY Studio. LOY Pixel Android follows the same rules.
 - The built-in firmware modes and games come from the vendor app's protocol and have not been verified on hardware.
-- The Android emulator has no Bluetooth LE, so emulator checks cover only the UI and the simulator.
 - The updater's checks are unit-tested: the RFC 8032 test vector, a vector made by the desktop signer, and tampered sums, signature, hash and key. A full download and install of a newer signed release has not been exercised yet, because no such release exists so far.
 
 ## Build

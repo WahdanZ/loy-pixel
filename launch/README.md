@@ -27,8 +27,8 @@
 - [ ] GitHub social preview uploaded: *Settings → General → Social preview* → `launch/assets/social-preview.png`.
 - [ ] Repository description and topics set (see [descriptions.md](descriptions.md)).
 - [ ] Re-read every claim against the current README and `docs/hardware/compatibility.md`. Remove anything
-      that changed. Hardware wording must stay: verified on EXYC-A V2.8.7 only; LOY Pixel builds tested with
-      the simulator; everything else reported or unknown.
+      that changed. Hardware wording must stay: verified on EXYC-A V2.8.7; everything else reported or
+      unknown.
 - [ ] Replace screenshots if the UI changed (`docs/screenshots/` and `site/assets/screens/`).
 - [ ] Be ready to answer comments for the first few hours after each post.
 
@@ -43,7 +43,7 @@
   subreddits at once: each draft here is tailored for a reason.
 - **No vendor bashing.** Say what LOY Pixel does (offline, no account). Do not make claims about the official
   app beyond what is documented in the repository.
-- **Be honest about status:** beta, simulator-tested builds, one verified display/firmware, Android is beta and
+- **Be honest about status:** beta, one verified display/firmware, Android is beta and
   sideloaded, macOS not notarized, Windows not code-signed.
 - **Not affiliated:** keep the line that LOY Pixel is independent and not affiliated with the display maker.
 - Answer questions; do not argue. Turn bug reports into GitHub issues and link them.

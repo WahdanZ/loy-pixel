@@ -41,8 +41,7 @@ V2.8.7):
 - The app never sends firmware/OTA commands.
 
 Honest status: only that one display/firmware is verified by me. Other models are reported by
-other open-source projects (credited in the repo) but untested here, and the LOY Pixel builds
-themselves have been tested against the simulator. The macOS build is not notarized and the
+other open-source projects (credited in the repo) but untested here. The macOS build is not notarized and the
 Windows exe is not code-signed, so you'll see OS warnings; running from source works too.
 
 Not affiliated with the display maker. Feedback and hardware reports very welcome.

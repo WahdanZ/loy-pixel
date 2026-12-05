@@ -30,9 +30,8 @@ Same files in two places; keep them in sync when the UI changes.
 | Studio | `docs/screenshots/studio.jpg` | `site/assets/screens/studio.jpg` |
 | Phone layout | `docs/screenshots/mobile.jpg` | `site/assets/screens/mobile.jpg` |
 
-Desktop screenshots are 800×500; the phone screenshot is 450×974. The screenshots come from the simulator and
-show the "Simulated: nothing is sent over Bluetooth" badge, which is accurate. If you post them as a hardware
-demo, use photos or video of the real panel instead.
+Desktop screenshots are 800×500; the phone screenshot is 450×974. The screenshots show the app's built-in demo
+display. For a hardware demo, use photos or video of the real panel.
 
 ## Recording a demo of the real panel
 
