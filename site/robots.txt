@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wahdanz.github.io/loy-pixel/sitemap.xml
+Sitemap: https://pixel.wahdanz.com/sitemap.xml

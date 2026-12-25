@@ -6,14 +6,14 @@ Free, open-source, offline controller for 64×64 Bluetooth LED pixel displays (L
 Send GIFs, draw pixel art, show clocks that keep ticking, and schedule your display: no account, no cloud, no tracking.</p>
 
 <p align="center">
-<a href="https://github.com/WahdanZ/loy-pixel/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/WahdanZ/loy-pixel?include_prereleases&label=download"></a>
+<a href="https://github.com/WahdanZ/loy-pixel/releases/tag/v1.1.0-beta.1"><img alt="Latest release" src="https://img.shields.io/github/v/release/WahdanZ/loy-pixel?include_prereleases&label=download"></a>
 <a href="https://github.com/WahdanZ/loy-pixel/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/WahdanZ/loy-pixel/actions/workflows/ci.yml/badge.svg"></a>
 <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
 
 <p align="center">
-<a href="https://wahdanz.github.io/loy-pixel/">Website</a> ·
-<a href="https://github.com/WahdanZ/loy-pixel/releases/latest">Download</a> ·
+<a href="https://pixel.wahdanz.com/">Website</a> ·
+<a href="https://pixel.wahdanz.com/#download">Download</a> ·
 <a href="#features">Features</a> ·
 <a href="#compatibility">Compatibility</a> ·
 <a href="#install">Install</a> ·
@@ -25,12 +25,12 @@ Send GIFs, draw pixel art, show clocks that keep ticking, and schedule your disp
 
 ## Download
 
-| Platform | File (on the [latest release](https://github.com/WahdanZ/loy-pixel/releases/latest)) | Notes |
+| Platform | File (on the [v1.1.0-beta.1](https://github.com/WahdanZ/loy-pixel/releases/tag/v1.1.0-beta.1)) | Notes |
 |---|---|---|
-| macOS, Apple Silicon | `LOY-Pixel-macOS.dmg` (or `.zip`) | Ad-hoc signed, not notarized: right-click → Open the first time |
-| macOS, Intel | `LOY-Pixel-macOS-Intel.dmg` (or `.zip`) | Only if listed on the release; otherwise run from source |
-| Windows x64 | `LOY-Pixel-Windows.exe` | Portable, no installer. Not code-signed: SmartScreen → More info → Run anyway |
-| Android 8+ (beta) | `LOY-Pixel-Android.apk` | Talks to the display directly over Bluetooth. No computer needed |
+| macOS, Apple Silicon | [`LOY-Pixel-macOS.dmg`](https://github.com/WahdanZ/loy-pixel/releases/download/v1.1.0-beta.1/LOY-Pixel-macOS.dmg) (or [`.zip`](https://github.com/WahdanZ/loy-pixel/releases/download/v1.1.0-beta.1/LOY-Pixel-macOS.zip)) | Ad-hoc signed, not notarized: right-click → Open the first time |
+| macOS, Intel | [`LOY-Pixel-macOS-Intel.dmg`](https://github.com/WahdanZ/loy-pixel/releases/download/v1.1.0-beta.1/LOY-Pixel-macOS-Intel.dmg) (or [`.zip`](https://github.com/WahdanZ/loy-pixel/releases/download/v1.1.0-beta.1/LOY-Pixel-macOS-Intel.zip)) | Ad-hoc signed, not notarized |
+| Windows x64 | [`LOY-Pixel-Windows.exe`](https://github.com/WahdanZ/loy-pixel/releases/download/v1.1.0-beta.1/LOY-Pixel-Windows.exe) | Portable, no installer. Not code-signed: SmartScreen → More info → Run anyway |
+| Android 8+ (beta) | [`LOY-Pixel-Android.apk`](https://github.com/WahdanZ/loy-pixel/releases/download/v1.1.0-beta.1/LOY-Pixel-Android.apk) | Talks to the display directly over Bluetooth; temporary debug signing key |
 | Linux / any OS | from source | Python 3.10+, see [Install](#install) |
 
 Install → connect your display (or try the simulator) → tap something on *Home* → it's on your display.
@@ -105,13 +105,13 @@ Per-feature details, evidence levels and the manual hardware test list are in
 ## Install
 
 ### macOS
-1. Download `LOY-Pixel-macOS.zip` from [Releases](https://github.com/WahdanZ/loy-pixel/releases) and unzip it.
+1. Download [`LOY-Pixel-macOS.zip`](https://github.com/WahdanZ/loy-pixel/releases/download/v1.1.0-beta.1/LOY-Pixel-macOS.zip) and unzip it.
 2. Move **LOY Pixel.app** to Applications.
 3. The app is not notarized by Apple: the first time, right-click it → **Open** → **Open**.
 4. Allow Bluetooth when asked.
 
 ### Windows
-1. Download `LOY-Pixel-Windows.exe` from [Releases](https://github.com/WahdanZ/loy-pixel/releases).
+1. Download [`LOY-Pixel-Windows.exe`](https://github.com/WahdanZ/loy-pixel/releases/download/v1.1.0-beta.1/LOY-Pixel-Windows.exe).
 2. The file is not code-signed, so SmartScreen may warn: **More info → Run anyway**.
 
 ### From source (macOS, Windows, Linux)
@@ -130,7 +130,7 @@ Or run the server only and open http://127.0.0.1:18430 in any browser:
 ```
 
 ### Android (beta)
-1. Download `LOY-Pixel-Android.apk` on your phone from [Releases](https://github.com/WahdanZ/loy-pixel/releases).
+1. Download [`LOY-Pixel-Android.apk`](https://github.com/WahdanZ/loy-pixel/releases/download/v1.1.0-beta.1/LOY-Pixel-Android.apk) on your phone.
 2. Open it and allow installing from your browser or file manager when Android asks.
 3. Open LOY Pixel, allow *Nearby devices* (Bluetooth), and connect your display.
 4. Close the official LOY app first: the display accepts one connection at a time.
@@ -194,7 +194,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and the [secu
 ## Ready for a smarter desk?
 
 LOY Pixel gives you control over your LED display.
-[LOY Studio](https://github.com/WahdanZ/loy-studio) connects your computer, phones, displays,
+[LOY Studio](https://studio.wahdanz.com/) connects your computer, phones, displays,
 automations, and workspace into one intelligent, local-first desk ecosystem. LOY Pixel does not need it.
 
 ## License and disclaimer
